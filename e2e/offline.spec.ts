@@ -57,7 +57,17 @@ test("switch between 3D and 2D soprano lessons after going offline", async ({ pa
   await page.getByRole("link", { name: "3D 교실" }).click();
   await expect(page.locator("#rc-system")).toHaveValue("german");
   await expect(page.locator("#rc-keys [data-note=a4]")).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator("#rc-viewer")).toHaveAttribute("data-state", /^(ready|failed)$/);
-  await expect.poll(() => page.locator("#rc-poster").evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  const poster = page.locator("#rc-poster");
+  await expect(poster).toHaveAttribute("src", /\/poses\/german\/a4\.webp$/);
+  await expect.poll(() => poster.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  // Software WebGL on CI can take longer than the default 5 seconds to draw the first frame.
+  const viewer = page.locator("#rc-viewer");
+  await expect(viewer).toHaveAttribute("data-state", /^(ready|failed)$/, { timeout: 30_000 });
+  if (await viewer.getAttribute("data-state") === "ready") {
+    await expect(viewer).toHaveAttribute("data-system", "german");
+    await expect(viewer).toHaveAttribute("data-pose", "la");
+  } else {
+    await expect(poster).toBeVisible();
+  }
   await context.setOffline(false);
 });
