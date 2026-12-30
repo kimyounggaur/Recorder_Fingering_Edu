@@ -10,7 +10,7 @@ test("twenty aligned poses match reviewed visual baselines", async ({ page }, te
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.addInitScript(() => localStorage.setItem("recorder-learning.preferences.v1", JSON.stringify({ onboardingCompleted: true, isMuted: true, speed: "normal" })));
-  await page.goto("/");
+  await page.goto("/2d");
   await expect(page.getByRole("radio", { name: "보통", exact: true })).toBeChecked();
   await expect(page.locator(".scene-card .stage-fullscreen-button")).toBeVisible();
   // Keep the reviewed pose canvas/map dimensions independent of the teacher

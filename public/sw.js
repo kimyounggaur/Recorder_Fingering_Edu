@@ -1,30 +1,33 @@
 /* global self, caches, URL, Response, fetch */
 
 const CACHE_PREFIX = "recorder-fingering-";
-const CACHE_NAME = `${CACHE_PREFIX}cc774ec-1798617643352`;
+const CACHE_NAME = `${CACHE_PREFIX}a12595c-1798619251160`;
 const PRECACHE_URLS = [
   "/",
-  "/assets/BasicsApp-DsoaT18z.js",
-  "/assets/CompareApp-y_f642_7.js",
-  "/assets/LessonPageShell-D1fKai6X.js",
-  "/assets/QuizApp-81BW7VPf.js",
+  "/2d",
+  "/3d.html",
+  "/assets/BasicsApp-C_fRpmmH.js",
+  "/assets/CompareApp-Boy038d_.js",
+  "/assets/LessonPageShell-Dw3v4KL1.js",
+  "/assets/QuizApp-Cupfd53m.js",
   "/assets/RecorderErrorBoundary-BU5L_ffO.js",
-  "/assets/RecorderLearningApp-vRcqEjku.js",
-  "/assets/RecorderScene-NE-V1v-k.js",
+  "/assets/RecorderLearningApp-RFwVFjSK.js",
+  "/assets/RecorderScene-BlF69YMS.js",
   "/assets/ServiceWorkerRegistration-CWz0ZbYe.js",
-  "/assets/buildInstruction-DyNrcDrD.js",
+  "/assets/StartClassroom-Be2FhsNI.js",
+  "/assets/buildInstruction-DoaXYqI8.js",
   "/assets/createLucideIcon-hgQxfVm2.js",
   "/assets/framework-C-kvl5Nm.js",
-  "/assets/index-CZgEiWfN.css",
-  "/assets/index-vUmoMa3h.js",
-  "/assets/layout-segment-context-DSeTdh8J.js",
+  "/assets/index-DKWAtYUn.css",
+  "/assets/index-eNYy8sdI.js",
+  "/assets/layout-segment-context-rAQFsOV8.js",
   "/assets/pause-9hokipVR.js",
   "/assets/rolldown-runtime-hePW80VL.js",
-  "/assets/router-L9-oocuj.js",
+  "/assets/router-orQ92mRR.js",
   "/assets/useCompletionCue-tjAB9AU_.js",
   "/assets/useRecorderAudio-D3_LOhII.js",
-  "/assets/useReducedMotion-BQim93fZ.js",
-  "/assets/useShortTone-BU53GDjx.js",
+  "/assets/useReducedMotion-kFd-9XWC.js",
+  "/assets/useShortTone-COjgzCi5.js",
   "/basics",
   "/compare",
   "/favicon.svg",
@@ -51,8 +54,82 @@ const PRECACHE_URLS = [
   "/icon-192.png",
   "/icon-512.png",
   "/manifest.webmanifest",
-  "/quiz"
+  "/quiz",
+  "/recorder-3d/app.js",
+  "/recorder-3d/audio.js",
+  "/recorder-3d/comparison.js",
+  "/recorder-3d/guides.js",
+  "/recorder-3d/hands3d/data/german/body.txt",
+  "/recorder-3d/hands3d/data/german/play.json",
+  "/recorder-3d/hands3d/data/german/rest.txt",
+  "/recorder-3d/hands3d/data/german/touch.txt",
+  "/recorder-3d/hands3d/data/hand.txt",
+  "/recorder-3d/hands3d/data/nail_color.webp",
+  "/recorder-3d/hands3d/data/nail_normal.webp",
+  "/recorder-3d/hands3d/data/skin_color_2k.webp",
+  "/recorder-3d/hands3d/data/skin_normal_2k.webp",
+  "/recorder-3d/hands3d/data/skin_surface_2k.webp",
+  "/recorder-3d/hands3d/data/soprano/body.txt",
+  "/recorder-3d/hands3d/data/soprano/play.json",
+  "/recorder-3d/hands3d/data/soprano/rest.txt",
+  "/recorder-3d/hands3d/data/soprano/touch.txt",
+  "/recorder-3d/hands3d/hand.js",
+  "/recorder-3d/hands3d/plastic.js",
+  "/recorder-3d/hands3d/skin.js",
+  "/recorder-3d/hands3d/stage.js",
+  "/recorder-3d/hands3d/vendor/controls/OrbitControls.js",
+  "/recorder-3d/hands3d/vendor/libs/meshopt_decoder.module.js",
+  "/recorder-3d/hands3d/vendor/libs/meshopt_decoder_reference.js",
+  "/recorder-3d/hands3d/vendor/three.core.min.js",
+  "/recorder-3d/hands3d/vendor/three.module.min.js",
+  "/recorder-3d/match.js",
+  "/recorder-3d/music.js",
+  "/recorder-3d/poses/german/a4.webp",
+  "/recorder-3d/poses/german/as4.webp",
+  "/recorder-3d/poses/german/b4.webp",
+  "/recorder-3d/poses/german/c4.webp",
+  "/recorder-3d/poses/german/c5.webp",
+  "/recorder-3d/poses/german/cs4.webp",
+  "/recorder-3d/poses/german/d4.webp",
+  "/recorder-3d/poses/german/d5.webp",
+  "/recorder-3d/poses/german/ds4.webp",
+  "/recorder-3d/poses/german/e4.webp",
+  "/recorder-3d/poses/german/e5.webp",
+  "/recorder-3d/poses/german/f4.webp",
+  "/recorder-3d/poses/german/f5.webp",
+  "/recorder-3d/poses/german/fs4.webp",
+  "/recorder-3d/poses/german/g4.webp",
+  "/recorder-3d/poses/german/g5.webp",
+  "/recorder-3d/poses/german/gs4.webp",
+  "/recorder-3d/poses/soprano/a4.webp",
+  "/recorder-3d/poses/soprano/a5.webp",
+  "/recorder-3d/poses/soprano/as4.webp",
+  "/recorder-3d/poses/soprano/as5.webp",
+  "/recorder-3d/poses/soprano/b4.webp",
+  "/recorder-3d/poses/soprano/b5.webp",
+  "/recorder-3d/poses/soprano/c4.webp",
+  "/recorder-3d/poses/soprano/c5.webp",
+  "/recorder-3d/poses/soprano/c6.webp",
+  "/recorder-3d/poses/soprano/cs4.webp",
+  "/recorder-3d/poses/soprano/cs5.webp",
+  "/recorder-3d/poses/soprano/d4.webp",
+  "/recorder-3d/poses/soprano/d5.webp",
+  "/recorder-3d/poses/soprano/ds4.webp",
+  "/recorder-3d/poses/soprano/ds5.webp",
+  "/recorder-3d/poses/soprano/e4.webp",
+  "/recorder-3d/poses/soprano/e5.webp",
+  "/recorder-3d/poses/soprano/f4.webp",
+  "/recorder-3d/poses/soprano/f5.webp",
+  "/recorder-3d/poses/soprano/fs4.webp",
+  "/recorder-3d/poses/soprano/fs5.webp",
+  "/recorder-3d/poses/soprano/g4.webp",
+  "/recorder-3d/poses/soprano/g5.webp",
+  "/recorder-3d/poses/soprano/gs4.webp",
+  "/recorder-3d/poses/soprano/gs5.webp",
+  "/recorder-3d/style.css",
+  "/recorder-3d/viewer.js"
 ];
+const LEGACY_NOTE_IDS = new Set(["do","re","mi","fa","sol","la","si","highDo","doSharp","reSharp","faSharp","solSharp","laSharp","highRe","highMi","highFa","highSol"]);
 const RUNTIME_DESTINATIONS = new Set(["audio", "font", "image", "script", "style"]);
 
 function isDevRuntimePath(pathname) {
@@ -70,8 +147,13 @@ async function networkFirst(request) {
     await cacheResponse(cache, request, response);
     return response;
   } catch {
-    const path = new URL(request.url).pathname;
-    return (await cache.match(request)) || (await cache.match(path)) || (await cache.match("/")) || Response.error();
+    const url = new URL(request.url);
+    // Mirror the homepage's legacy 2D bookmark redirect without a network round trip.
+    if (url.pathname === "/" && (url.searchParams.get("bank") || url.searchParams.get("debug") === "1" || LEGACY_NOTE_IDS.has(url.searchParams.get("note")))) {
+      url.pathname = "/2d";
+      return Response.redirect(url.href, 307);
+    }
+    return (await cache.match(request)) || (await cache.match(url.pathname)) || (await cache.match("/")) || Response.error();
   }
 }
 async function cacheFirst(request) {

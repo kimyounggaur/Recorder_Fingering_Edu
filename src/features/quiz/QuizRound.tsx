@@ -72,7 +72,7 @@ export function QuizRound({ kind, pool, system, muted, reducedMotion, audio, onR
   if (index >= questions.length) return <section className="quiz-result" aria-labelledby="quiz-result-title">
     <h2 id="quiz-result-title" ref={headingRef} tabIndex={-1}>{points >= 90 ? "리코더 박사!" : points >= 70 ? "잘했어요!" : "조금만 더 연습해요!"}</h2>
     <p className="quiz-score">{Math.round(points)}점</p><p>10문제 완료</p>
-    {mistakes.length ? <><h3>헷갈린 음</h3><ul className="quiz-review-list">{mistakes.map(note => <li key={note}><strong>{NOTE_META[note].solfegeKo}</strong><Link className="text-link" href={`/?note=${note}&bank=${getNoteBank(note)}`}>이 음 복습하기</Link></li>)}</ul></> : null}
+    {mistakes.length ? <><h3>헷갈린 음</h3><ul className="quiz-review-list">{mistakes.map(note => <li key={note}><strong>{NOTE_META[note].solfegeKo}</strong><Link className="text-link" href={`/2d?note=${note}&bank=${getNoteBank(note)}`}>이 음 복습하기</Link></li>)}</ul></> : null}
     <div className="quiz-actions"><button type="button" className="primary-button" onClick={onRetry}><RotateCcw size={18} />다시 도전</button><button type="button" className="secondary-button" onClick={onSetup}>퀴즈 선택</button></div>
   </section>;
   const cross = feedback?.detail?.crossSystemMatch;

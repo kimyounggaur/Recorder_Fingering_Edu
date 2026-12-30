@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { chooseNote, closeTool, openTool, waitForLesson } from "./teacher-helpers";
 
 test("leftHand course manual mode advances with 다 했어요 button", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/2d");
   await waitForLesson(page);
   await openTool(page, "수업 도구", "연습 코스");
   await page.getByTestId("course-leftHand").click();

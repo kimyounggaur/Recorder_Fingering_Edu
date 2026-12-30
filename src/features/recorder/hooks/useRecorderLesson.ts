@@ -22,6 +22,7 @@ export function useRecorderLesson(shortcutsBlocked = false, stageFullscreen = fa
   const [helpOpen, setHelpOpen] = useState(false);
 
   const [debug, setDebug] = useState(false);
+  const [returnTo3D, setReturnTo3D] = useState(false);
   const reducedMotion = useReducedMotion();
   const audio = useRecorderAudio({
     initialMuted: DEFAULT_PREFERENCES.isMuted,
@@ -39,9 +40,13 @@ export function useRecorderLesson(shortcutsBlocked = false, stageFullscreen = fa
   useEffect(() => restore((stored, searchParams) => {
     const requested = getRequestedSelection(searchParams);
     if (requested) { setActiveBank(requested.bank); setSelectedNote(requested.note); }
+    const system = searchParams.get("system");
+    if (system === "baroque" || system === "german") updatePreferences({ fingeringSystem: system });
+    // Non-soprano instruments and extra high notes only exist in the 3D classroom.
+    setReturnTo3D(searchParams.get("return3d") === "1");
     setAudioMuted(stored.isMuted);
     setDebug(process.env.NODE_ENV !== "production" && searchParams.get("debug") === "1");
-  }), [restore, setActiveBank, setSelectedNote, setAudioMuted]);
+  }), [restore, setActiveBank, setSelectedNote, setAudioMuted, updatePreferences]);
   const { stopSequence } = sequence;
   const { cancelAudio, changeMuted, setStepMode } = selection;
   const stopClassroomPlayback = useCallback(() => { stopSequence(); cancelAudio(); setStepMode(false); }, [stopSequence, cancelAudio, setStepMode]);
@@ -53,5 +58,5 @@ export function useRecorderLesson(shortcutsBlocked = false, stageFullscreen = fa
   const closeHelp = useCallback(() => setHelpOpen(false), []);
   const resetPreferences = useCallback(() => { selection.prepareReset(); reset(); setStatusMessage("설정을 처음 상태로 되돌렸어요"); }, [selection, reset]);
   const setShowFingerNames = useCallback((showFingerNames: boolean) => updatePreferences({ showFingerNames }), [updatePreferences]);
-  return { ...selection, ...sequence, coursePractice: sequence, preferences, preferencesLoaded, updatePreferences, resetPreferences, reducedMotion, audio, statusMessage, helpOpen, setHelpOpen, closeHelp, debug, classroom, toggleSpeed, toggleMuted, stepMode: preferences.stepMode, showFingerNames: preferences.showFingerNames, setShowFingerNames };
+  return { ...selection, ...sequence, coursePractice: sequence, preferences, preferencesLoaded, updatePreferences, resetPreferences, reducedMotion, audio, statusMessage, helpOpen, setHelpOpen, closeHelp, debug, returnTo3D, classroom, toggleSpeed, toggleMuted, stepMode: preferences.stepMode, showFingerNames: preferences.showFingerNames, setShowFingerNames };
 }

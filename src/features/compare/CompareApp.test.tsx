@@ -26,7 +26,7 @@ it("shows one scene when the note is shared and persists the chosen system", asy
   expect(screen.getByText("이 음은 두 방식이 같아요")).toBeInTheDocument();
   expect(screen.getAllByTestId("recorder-scene")).toHaveLength(1);
   fireEvent.click(screen.getByRole("button", { name: "독일식으로 배우기" }));
-  expect(push).toHaveBeenCalledWith("/?note=sol&bank=low");
+  expect(push).toHaveBeenCalledWith("/2d?note=sol&bank=low");
   expect(JSON.parse(localStorage.getItem("recorder-learning.preferences.v1")!)).toMatchObject({ fingeringSystem: "german" });
 });
 it("validates note and bank deep links", () => {

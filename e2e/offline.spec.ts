@@ -7,7 +7,7 @@ const offlineBaseURL = process.env.PLAYWRIGHT_OFFLINE_BASE_URL ?? "http://127.0.
 
 test("offline after first visit keeps all 17 poses", async ({ page, context, browserName }) => {
   test.skip(browserName !== "chromium", "Service worker offline lifecycle is verified in Chromium.");
-  await page.goto(`${offlineBaseURL}/`);
+  await page.goto(`${offlineBaseURL}/2d`);
   await waitForLesson(page);
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
@@ -38,5 +38,26 @@ test("offline after first visit keeps all 17 poses", async ({ page, context, bro
       getRecorderPoseSource(note, "german"),
     );
   }
+  await context.setOffline(false);
+});
+
+test("switch between 3D and 2D soprano lessons after going offline", async ({ page, context, browserName }) => {
+  test.skip(browserName !== "chromium", "Offline installation is checked in Chromium.");
+  test.setTimeout(60000);
+  await page.goto(offlineBaseURL + "/");
+  await expect(page.locator("#rc-keys [data-note=a4]")).toBeVisible();
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+  await context.setOffline(true);
+  await page.reload();
+  await page.locator("#rc-keys [data-note=a4]").click();
+  await page.locator("#rc-open-2d").click();
+  await waitForLesson(page);
+  await expect(page.getByTestId("recorder-scene")).toHaveAttribute("data-note", "la");
+  await page.getByRole("radio", { name: /독일식/ }).check();
+  await page.getByRole("link", { name: "3D 교실" }).click();
+  await expect(page.locator("#rc-system")).toHaveValue("german");
+  await expect(page.locator("#rc-keys [data-note=a4]")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#rc-viewer")).toHaveAttribute("data-state", /^(ready|failed)$/);
+  await expect.poll(() => page.locator("#rc-poster").evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   await context.setOffline(false);
 });

@@ -21,6 +21,10 @@ describe("PWA assets", () => {
     expect(links[0].target.sha256_cert_fingerprints[0]).toMatch(/^(?:[0-9A-F]{2}:){31}[0-9A-F]{2}$/);
     const sw = readFileSync(join(root, "public/sw.js"), "utf8");
     for (const source of RECORDER_POSE_SOURCES) expect(sw).toContain(source);
+    for (const source of ["/2d", "/recorder-3d/app.js", "/recorder-3d/hands3d/data/hand.txt",
+      "/recorder-3d/hands3d/data/soprano/rest.txt", "/recorder-3d/hands3d/data/german/rest.txt"]) {
+      expect(sw).toContain(source);
+    }
     const manifest = JSON.parse(readFileSync(join(root, "public/manifest.webmanifest"), "utf8"));
     expect(manifest.display_override).toEqual(["standalone", "minimal-ui"]);
     expect(manifest.screenshots).toContainEqual(expect.objectContaining({ form_factor: "narrow", sizes: "360x800" }));
@@ -67,6 +71,7 @@ describe("PWA assets", () => {
     );
     expect(manifest.shortcuts).toEqual(
       expect.arrayContaining([
+        expect.objectContaining({ url: "/2d" }),
         expect.objectContaining({ url: "/?bank=low" }),
         expect.objectContaining({ url: "/?bank=high" }),
         expect.objectContaining({ url: "/?bank=chromatic" }),

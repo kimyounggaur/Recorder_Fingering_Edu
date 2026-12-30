@@ -17,6 +17,27 @@
 .teacher-header .brand-lockup h1 { margin: 2px 0 0; font-size: 1.55rem; }
 .teacher-header .brand-lockup .eyebrow { color: var(--color-primary); font-size: .75rem; }
 .teacher-header .brand-mark { width: 48px; height: 48px; border-radius: 16px; font-size: 1.5rem; }
+.teacher-header .brand-lockup { align-items: center; }
+.classroom-3d-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 13px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  color: var(--color-primary-strong);
+  background: var(--color-surface);
+  font-size: .9rem;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.classroom-3d-link:hover, .classroom-3d-link:focus-visible {
+  border-color: currentColor;
+  background: var(--color-primary-soft);
+}
 .teacher-navigation { display: flex; gap: 6px; align-items: center; }
 .teacher-menu { position: relative; }
 .teacher-menu-trigger {
@@ -158,6 +179,8 @@
 }
 @media (max-width: 760px) {
   .app-header.teacher-header { gap: 14px; }
+  .teacher-header .brand-lockup { width: 100%; }
+  .classroom-3d-link { margin-left: auto; padding-inline: 10px; font-size: .82rem; }
   .teacher-header .brand-lockup h1 { font-size: 1.4rem; }
   .teacher-navigation { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; margin: 0; border: 1px solid var(--color-line); border-radius: 13px; padding: 3px; background: var(--color-surface); }
   .teacher-menu-trigger { width: 100%; min-height: 44px; padding: 8px 3px; gap: 4px; font-size: .85rem; }
@@ -179,6 +202,12 @@
 @media (min-width: 1181px) and (max-height: 800px) {
   .recorder-app:not([data-classroom]) .recorder-stage-frame { min-height: 460px; max-height: none; }
   .recorder-app:not([data-classroom]) .recorder-scene { height: max(460px, calc(100dvh - 250px)); max-height: none; }
+}
+@media (max-width: 440px) {
+  .teacher-header .brand-lockup { gap: 8px; }
+  .teacher-header .brand-lockup h1 { font-size: clamp(1rem, 4.8vw, 1.3rem); }
+  .teacher-header .brand-mark { width: 36px; height: 36px; border-radius: 12px; font-size: 1.2rem; }
+  .classroom-3d-link { gap: 4px; padding-inline: 7px; font-size: .78rem; }
 }
 @media (max-width: 380px) {
   .teacher-menu-trigger { font-size: .75rem; padding-inline: 1px; gap: 2px; }

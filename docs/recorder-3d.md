@@ -1,6 +1,8 @@
 # 3D 리코더 교실
 
-기존 수업의 **학습 자료 → 3D 리코더 교실**에서 엽니다. 공개 주소는 [3D 리코더 교실](https://recorder-fingering-edu.vercel.app/3d.html)입니다.
+[기본 주소](https://recorder-fingering-edu.vercel.app/)에서 3D 교실이 열립니다. 오른쪽 위 **2D 운지법**을 누르면 [기존 소프라노 수업](https://recorder-fingering-edu.vercel.app/2d)으로 이동합니다. 2D 화면의 **3D 교실**을 누르면 돌아옵니다.
+
+두 화면에서 공통으로 지원하는 소프라노 17음은 계이름과 운지 체계를 이어서 봅니다. 다른 악기나 3D 전용 고음은 2D에서 소프라노 수업을 열고 같은 브라우저로 복귀할 때 저장된 악기와 음을 복원합니다. 기존 `/3d.html` 링크는 계속 사용할 수 있고, 예전 `/?note=fa&bank=low` 같은 수업 링크는 자동으로 2D 화면을 엽니다.
 
 ## 악기 바꾸기
 
@@ -20,7 +22,8 @@
 
 ## 개발 및 자료
 
-- `public/3d.html`과 `public/recorder-3d/`는 브라우저에서 직접 읽는 모듈입니다. 개발 서버를 실행하고 `/3d.html`로 접속합니다. 3D 자료는 사용한 악기부터 불러옵니다. WebGL 2를 쓸 수 없으면 해당 음의 그림으로 전환합니다.
+- `app/page.tsx`에서 `public/3d.html`의 본문을 가져오고 `StartClassroom`이 화면 준비 후 `public/recorder-3d/app.js`를 시작합니다. 기존 수업은 `app/2d/page.tsx`에 있습니다. WebGL 2를 쓸 수 없으면 해당 음의 그림으로 전환합니다.
+- 설치형 웹앱은 소프라노 두 운지 체계를 먼저 저장하고 나머지 악기는 열어 본 뒤 저장합니다.
 - `app.js`에서 악기·음·연습 상태, `music.js`에서 오선과 운지·실음, `audio.js`에서 단음 재생을 처리합니다. `match.js`에서 악기 사이의 음을 연결하고 `comparison.js`에서 비교 무대를 제어합니다.
 - `viewer.js`와 `hands3d/stage.js`는 3D 손, 리코더 및 카메라를 제어합니다. `guides.js`는 각 악기의 구멍과 키에 안내 표시를 붙입니다.
 - `node --test scripts/recorder-3d.test.mjs`로 117개 자세, 금속 키, 음정, 양손의 전환 경로와 비교 기준을 검증합니다. `npm test`에도 포함합니다.

@@ -27,7 +27,7 @@ function watchForBrowserErrors(page: Page): string[] {
 }
 
 async function openAppAndChoose(page: Page, system: FingeringSystem) {
-  await page.goto("/");
+  await page.goto("/2d");
   await waitForLesson(page);
   await page.getByRole("radio", { name: new RegExp(system === "baroque" ? "바로크식" : "독일식") }).check();
   await page.getByRole("heading", { level: 1 }).click();

@@ -16,12 +16,12 @@
 }
 #rclass *{box-sizing:border-box}
 #rclass [hidden]{display:none!important}
-#rclass :is(h2,h3,p){margin:0;color:inherit;letter-spacing:inherit}
+#rclass :is(h1,h2,h3,p){margin:0;color:inherit;letter-spacing:inherit}
 #rclass button{font:inherit;font-weight:650;letter-spacing:inherit;color:inherit;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid transparent;background:none;padding:0 12px;min-width:0;min-height:38px;border-radius:11px}
 #rclass button:focus-visible,#rclass input:focus-visible{outline:3px solid var(--rc-blue);outline-offset:2px}
-#rclass header,#rclass h2,#rclass nav,#rclass .rc-model,#rclass .rc-big,#rclass .rc-context,#rclass .rc-views,#rclass .rc-tips,#rclass .rc-movebar,#rclass .rc-answer,#rclass .rc-teacher{display:flex;align-items:center}
+#rclass header,#rclass h1,#rclass nav,#rclass .rc-model,#rclass .rc-big,#rclass .rc-context,#rclass .rc-views,#rclass .rc-tips,#rclass .rc-movebar,#rclass .rc-answer,#rclass .rc-teacher{display:flex;align-items:center}
 #rclass header{padding:0 clamp(16px,3cqi,34px);height:68px;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rc-edge)}
-#rclass h2{font-size:clamp(17px,2.16cqi,21px);font-weight:830;letter-spacing:-.06em;gap:10px;line-height:1.3}
+#rclass h1{font-size:clamp(17px,2.16cqi,21px);font-weight:830;letter-spacing:-.06em;gap:10px;line-height:1.3}
 #rclass nav{height:100%;gap:clamp(4px,2.5cqi,30px);font-size:clamp(13px,1.6cqi,15px)}
 #rclass nav button{border-radius:0;color:var(--rc-dim);height:100%;padding:0 4px;position:relative}
 #rclass nav button[aria-pressed=true]{color:var(--rc-blue);font-weight:800}
@@ -110,8 +110,8 @@
 }
 @container (max-width:740px){
  #rclass header{height:61px;gap:6px;padding:0 13px}
- #rclass h2{gap:6px;font-size:16px}
- #rclass h2 svg{width:30px}
+ #rclass h1{gap:6px;font-size:16px}
+ #rclass h1 svg{width:30px}
  #rclass nav{gap:6px}
  #rclass #rc-teach{padding:0 8px}
  #rclass .rc-info{padding-left:16px}
@@ -212,10 +212,15 @@
 }
 
 /* Standalone page and interactive stage. */
-:root{color-scheme:light dark;background:light-dark(#ecf2fa,#0b1526);-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100svh;display:grid;align-items:center;justify-items:center}
-button,select,input[type=range]{cursor:pointer;touch-action:manipulation}
-button:disabled,select:disabled{cursor:default;opacity:.58}
+:root:has(#rclass){color-scheme:light dark;background:light-dark(#ecf2fa,#0b1526);-webkit-text-size-adjust:100%}
+body:has(#rclass){margin:0;min-height:100svh;display:grid;align-items:center;justify-items:center;background:light-dark(#ecf2fa,#0b1526)}
+.rc-home{width:100%;min-width:0}
+#rclass b,#rclass strong{font-weight:750}
+#rclass button,#rclass select{font-family:inherit}
+#rclass input[type=range]{appearance:auto}
+#rclass button svg,#rclass a svg{flex-shrink:0}
+#rclass :is(button,select,input[type=range]){cursor:pointer;touch-action:manipulation}
+#rclass :is(button,select):disabled{cursor:default;opacity:.58}
 #rclass{width:min(100%,1512px);margin-inline:auto}
 #rclass .rc-app{border-radius:0;border:0}
 #rclass #rc-system{font:inherit;background:var(--rc-paper);color:var(--rc-text);border:1px solid var(--rc-edge);padding:6px 5px;border-radius:9px;max-width:100%}
@@ -491,4 +496,35 @@ button:disabled,select:disabled{cursor:default;opacity:.58}
  #rclass .rc-card-caption{gap:3px;font-size:10px}
  #rclass .rc-technique{font-size:10px}
  #rclass #rc-modes button{padding:0 2px}
+}
+
+/* 2D and 3D lessons are always one link apart. */
+#rclass .rc-header-actions{display:flex;align-items:center;gap:8px}
+#rclass #rc-open-2d{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--rc-hi);color:var(--rc-blue);font-weight:750;font-size:13px;white-space:nowrap;min-height:38px;padding:0 12px;border-radius:10px;text-decoration:none;border:1px solid transparent}
+#rclass #rc-open-2d:is(:hover,:focus-visible){border-color:var(--rc-blue)}
+#rclass .rc-header-actions #rc-teach{white-space:nowrap}
+#rclass header h1{white-space:nowrap}
+@container (min-width:626px) and (max-width:910px){
+ #rclass header{padding-inline:12px;gap:6px}
+ #rclass .rc-header-actions{gap:4px}
+ #rclass #rc-open-2d,#rclass .rc-header-actions #rc-teach{padding:0 7px;font-size:12px}
+ #rclass nav{gap:7px}
+ #rclass nav button{font-size:13px;padding:0 2px}
+ #rclass header h1{font-size:16px;gap:5px}
+ #rclass header h1 svg{width:28px}
+}
+@container(max-width:705px){
+ #rclass .rc-header-actions svg{display:none}
+}
+@container(max-width:625px){
+ #rclass .rc-header-actions{grid-column:2;grid-row:1;gap:5px}
+ #rclass #rc-open-2d,#rclass .rc-header-actions #rc-teach{font-size:12px;min-height:38px;padding:0 9px}
+ #rclass header{padding-inline:10px}
+}
+@container(max-width:367px){
+ #rclass header{padding-inline:7px}
+ #rclass header h1{font-size:14px;gap:4px}
+ #rclass header h1 svg{width:24px}
+ #rclass .rc-header-actions{gap:3px}
+ #rclass #rc-open-2d,#rclass .rc-header-actions #rc-teach{padding:0 5px;font-size:11px}
 }

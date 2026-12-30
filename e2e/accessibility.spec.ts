@@ -12,9 +12,9 @@ for (const theme of ["default", "high-contrast"]) {
           theme, onboardingCompleted: screen !== "onboarding", isMuted: true,
         }));
       }, { theme, screen });
-      const route = screen === "compare" || screen === "quiz" || screen === "basics" ? `/${screen}` : screen === "quiz-build" ? "/quiz" : "/";
+      const route = screen === "compare" || screen === "quiz" || screen === "basics" ? `/${screen}` : screen === "quiz-build" ? "/quiz" : "/2d";
       await page.goto(route);
-      if (route === "/") await waitForLesson(page);
+      if (route === "/2d") await waitForLesson(page);
       if (screen === "onboarding") await openTool(page, "환경 설정", "리코더 체계 안내");
       if (screen === "notes") await openNotes(page);
       if (screen === "settings") await openTool(page, "환경 설정", "화면·소리 설정");

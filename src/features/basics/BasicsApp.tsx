@@ -39,7 +39,7 @@ export function BasicsApp() {
       {index === 1 ? <><p className="basics-emphasis">{BASICS_COPY.grip[0]}</p><div className="basics-content"><div className="basics-grip-map"><RecorderFingeringMap handColors title="왼손과 오른손의 구멍 위치" /><div className="hand-color-legend"><span>○ 왼손 0·1·2·3</span><span>○ 오른손 4·5·6·7</span></div></div><CopyList lines={BASICS_COPY.grip.slice(1)} /></div></> : null}
       {index === 2 ? <><div className="mouth-examples"><div><h3><CheckCircle size={22} />이렇게 해요 ○</h3><MouthIllustration /></div><div><h3><TriangleAlert size={22} />주의해요 △</h3><MouthIllustration caution /><p>이로 깨물기 · 너무 깊게 물기 · 입술에 힘주기</p></div></div><CopyList lines={BASICS_COPY.embouchure} /></> : null}
       {index === 3 ? <><CopyList lines={BASICS_COPY.tonguing} />{loaded ? <TonguingPractice audio={audio} muted={preferences.isMuted} reducedMotion={reducedMotion} /> : null}</> : null}
-      {index === 4 ? <><div className="basics-content"><FingerIllustration /><CopyList lines={BASICS_COPY.fingers} /></div><Link className="primary-button" href="/">운지 배우러 가기<ArrowRight size={20} /></Link></> : null}
+      {index === 4 ? <><div className="basics-content"><FingerIllustration /><CopyList lines={BASICS_COPY.fingers} /></div><Link className="primary-button" href="/2d">운지 배우러 가기<ArrowRight size={20} /></Link></> : null}
     </section>
     <nav className="basics-navigation" aria-label="카드 이동"><button type="button" className="secondary-button" disabled={!loaded} onClick={() => move(-1)} aria-label="이전 카드" title="이전 카드"><ArrowLeft size={20} /></button><span>{index + 1}/5</span><button type="button" className="primary-button" disabled={!loaded} onClick={() => move(1)} aria-label="다음 카드" title="다음 카드"><ArrowRight size={20} /></button></nav>
   </LessonPageShell>;

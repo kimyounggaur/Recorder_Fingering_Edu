@@ -38,7 +38,7 @@ export function CompareApp() {
   const diffCopy = [diff.toOpen.length ? `${diff.toOpen.map(id => HOLE_NUMBER_LABELS[id]).join("·")}번을 열어요 (${formatFingerNames(diff.toOpen)})` : "", diff.toClose.length ? `${diff.toClose.map(id => HOLE_NUMBER_LABELS[id]).join("·")}번을 막아요 (${formatFingerNames(diff.toClose)})` : ""].filter(Boolean).join(". ");
   const choose = (system: FingeringSystem) => {
     savePreferences({ ...loadPreferences(), fingeringSystem: system, onboardingCompleted: true });
-    router.push(`/?note=${note}&bank=${getNoteBank(note)}`);
+    router.push(`/2d?note=${note}&bank=${getNoteBank(note)}`);
   };
   return <LessonPageShell title="운지 체계 비교">
     <SegmentedControl legend="비교할 음" name="compare-note" value={note} onChange={setNote} disabled={!ready}

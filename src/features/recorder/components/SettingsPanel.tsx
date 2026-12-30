@@ -40,7 +40,7 @@ export function SettingsPanel(props: SettingsPanelProps) {
         </button>
       </div>
 
-      <Link className="text-link" href="/compare">비교해 보기</Link>
+      <Link className="text-link" href="/compare" prefetch={false}>비교해 보기</Link>
       <SegmentedControl
         legend="운지 체계"
         name="fingering-system"

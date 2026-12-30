@@ -3,7 +3,7 @@ import { chooseNote, closeTool, openTool, waitForLesson } from "./teacher-helper
 
 test("1920 classroom is readable, keyboard controlled and restores selection and focus", async ({ page }) => {
   await page.setViewportSize({ width: 1920, height: 1080 });
-  await page.goto("/");
+  await page.goto("/2d");
   await waitForLesson(page);
   await chooseNote(page, 2);
   await openTool(page, "환경 설정", "화면·소리 설정");
@@ -37,7 +37,7 @@ test("1920 classroom is readable, keyboard controlled and restores selection and
 
 test("classroom falls back when fullscreen is rejected", async ({ page }) => {
   await page.addInitScript(() => { document.documentElement.requestFullscreen = async () => { throw new Error("Fullscreen unavailable"); }; });
-  await page.goto("/");
+  await page.goto("/2d");
   await waitForLesson(page);
   await openTool(page, "수업 도구", "수업 모드");
   await expect(page.locator("body")).toHaveAttribute("data-classroom", "true");

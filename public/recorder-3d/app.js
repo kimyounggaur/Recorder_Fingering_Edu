@@ -43,7 +43,7 @@ const s={
   system,id:first,bank:getBanks(system).findIndex(b=>b.ids.includes(first)),
   screen:0,teacher:false,covered:false,slow:stored.slow===true,
   keep:stored.keep==='shape'?'shape':'name',mode:'shape',
-  soprano:system==='german'||stored.soprano==='german'?'german':'soprano',
+  soprano:family(system)==='soprano'?system:stored.soprano==='german'?'german':'soprano',
   exercise:1,position:0,practiceSlow:true,repeat:false,
   problem:0,answer:null,
 };
@@ -353,10 +353,25 @@ all('[data-ex]').forEach((btn,i)=>btn.onclick=()=>{
   s.exercise=i;s.position=0;render({view:exercises[i][3]});
 });
 
+// The original 2D class has 17 soprano notes. Its solfège IDs match the
+// German kit's pose keys, including sharps and upper-register notes.
+function updateLessonLink() {
+  const link=q('#rc-open-2d');
+  const legacy=family(s.system)==='soprano' && getNotes('german').find(n=>n.id===s.id);
+  const search=new URLSearchParams(legacy?
+    {note:legacy.poseId,system:s.system==='german'?'german':'baroque'}:
+    {return3d:'1'});
+  const offline=location.protocol==='file:';
+  link.href=(offline?'https://recorder-fingering-edu.vercel.app':'')+'/2d?'+search;
+  link.title=(legacy?'소프라노 '+note(s.id).name+'의 2D 운지법 열기':'소프라노 전용 2D 운지법 열기')+(offline?' · 인터넷 연결 필요':'');
+}
+q('#rc-open-2d').addEventListener('click', remember);
+
 function render(options={}) {
   silence();pause();
   const practice=s.screen===1;
   const cover=concealed();
+  updateLessonLink();
   q('.rc-app').classList.toggle('is-class',s.teacher);
   q('#rc-main').dataset.page=String(s.screen);
   const soprano=family(s.system)==='soprano';
@@ -372,7 +387,7 @@ function render(options={}) {
   all('button[data-view]').forEach(b=>b.disabled=!isComparison()&&viewer.failed);
   pressed(q('#rc-teach'),s.teacher);
   text('#rc-teach span',s.teacher?'수업 종료':'수업 모드');
-  all('nav button').forEach((b,i)=>pressed(b,i===s.screen));
+  all('#rclass nav button').forEach((b,i)=>pressed(b,i===s.screen));
   show('.rc-study',!practice);show('.rc-motion',practice);
   show('#rc-unknown',!practice&&cover);show('#rc-note',!practice&&!cover);
   show('#rc-map',!practice&&!cover);show('#rc-pair',practice);show('#rc-guide',practice);
@@ -414,7 +429,7 @@ function render(options={}) {
   viewer.display({system:s.system,note:targets?.[0]??current(),hidden:cover,slow:s.slow,pair:targets,progress:s.position},options);
   indicateCamera(camera);
 }
-all('nav button').forEach((b,i)=>b.onclick=()=>{
+all('#rclass nav button').forEach((b,i)=>b.onclick=()=>{
   if(i===s.screen)return;
   s.screen=i;s.covered=false;s.answer=null;s.position=0;
   if(i===2) {
@@ -448,4 +463,7 @@ const startMode=params.get('compare');
 if (['shape','name','pitch','systems'].includes(startMode)) {
   s.screen=2;
   compareMode(startMode,undefined,startView);
-} else render({instant:true,view:startView||'front'});
+} else {
+  render({instant:true,view:startView||'front'});
+  if(params.has('note')||params.has('instrument')||params.has('system'))remember();
+}

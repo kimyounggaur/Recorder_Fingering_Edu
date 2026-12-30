@@ -1,6 +1,8 @@
 "use client";
+import { Box } from "lucide-react";
 import { useCallback, useState, type ComponentProps } from "react";
 import { useRecorderLesson } from "../hooks/useRecorderLesson";
+import type { SolfegeId } from "../model/types";
 import { AudioDebugDemo } from "./AudioDebugDemo";
 import { FingeringLegend } from "./FingeringLegend";
 import { HelpDialog } from "./HelpDialog";
@@ -16,6 +18,15 @@ import { TeacherToolbar, type TeacherPanel } from "./TeacherToolbar";
 import { TeacherDialog } from "./TeacherDialog";
 import { useStageFullscreen } from "../hooks/useStageFullscreen";
 import { ClassroomControls } from "./ClassroomControls";
+
+// The 3D classroom uses written pitch IDs, including for German fingering.
+const classroomPitch: Record<SolfegeId, string> = {
+  do: "c4", doSharp: "cs4", re: "d4", reSharp: "ds4", mi: "e4",
+  fa: "f4", faSharp: "fs4", sol: "g4", solSharp: "gs4", la: "a4",
+  laSharp: "as4", si: "b4", highDo: "c5", highRe: "d5", highMi: "e5",
+  highFa: "f5", highSol: "g5",
+};
+
 export function RecorderLearningApp() {
   const { stageRef, buttonRef, active: stageFullscreenActive, fallback: stageFullscreenFallback, toggle: toggleStageFullscreen } = useStageFullscreen();
   const [panel, setPanel] = useState<TeacherPanel | null>(null);
@@ -67,6 +78,9 @@ export function RecorderLearningApp() {
 
   const showFingerChanges = displayAnimation.phase !== "settled"
     && (displayAnimation.diff.toOpen.length > 0 || displayAnimation.diff.toClose.length > 0);
+  const classroomHref = lesson.returnTo3D
+    ? "/"
+    : `/?system=${system === "german" ? "german" : "soprano"}&note=${classroomPitch[selectedNote]}`;
 
   return (
     <div
@@ -84,9 +98,13 @@ export function RecorderLearningApp() {
         <div className="brand-lockup">
           <span className="brand-mark" aria-hidden="true">♪</span>
           <div>
-            <p className="eyebrow">선생님을 위한 리코더 교실</p>
+            <p className="eyebrow">2D 운지법 · 소프라노</p>
             <h1>리코더 운지법 배우기</h1>
           </div>
+          <a className="classroom-3d-link" href={classroomHref}>
+            <Box size={18} aria-hidden="true" />
+            3D 교실
+          </a>
         </div>
         <TeacherToolbar
           onOpenPanel={openPanel}

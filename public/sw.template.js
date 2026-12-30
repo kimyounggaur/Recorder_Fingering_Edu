@@ -3,6 +3,7 @@
 const CACHE_PREFIX = "recorder-fingering-";
 const CACHE_NAME = `${CACHE_PREFIX}__CACHE_VERSION__`;
 const PRECACHE_URLS = __PRECACHE_URLS__;
+const LEGACY_NOTE_IDS = new Set(__LEGACY_NOTE_IDS__);
 const RUNTIME_DESTINATIONS = new Set(["audio", "font", "image", "script", "style"]);
 
 function isDevRuntimePath(pathname) {
@@ -20,8 +21,13 @@ async function networkFirst(request) {
     await cacheResponse(cache, request, response);
     return response;
   } catch {
-    const path = new URL(request.url).pathname;
-    return (await cache.match(request)) || (await cache.match(path)) || (await cache.match("/")) || Response.error();
+    const url = new URL(request.url);
+    // Mirror the homepage's legacy 2D bookmark redirect without a network round trip.
+    if (url.pathname === "/" && (url.searchParams.get("bank") || url.searchParams.get("debug") === "1" || LEGACY_NOTE_IDS.has(url.searchParams.get("note")))) {
+      url.pathname = "/2d";
+      return Response.redirect(url.href, 307);
+    }
+    return (await cache.match(request)) || (await cache.match(url.pathname)) || (await cache.match("/")) || Response.error();
   }
 }
 async function cacheFirst(request) {
