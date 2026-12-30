@@ -12,10 +12,14 @@ test("twenty aligned poses match reviewed visual baselines", async ({ page }, te
   await page.addInitScript(() => localStorage.setItem("recorder-learning.preferences.v1", JSON.stringify({ onboardingCompleted: true, isMuted: true, speed: "normal" })));
   await page.goto("/");
   await expect(page.getByRole("radio", { name: "보통", exact: true })).toBeChecked();
+  await expect(page.locator(".scene-card .stage-fullscreen-button")).toBeVisible();
   // Keep the reviewed pose canvas/map dimensions independent of the teacher
   // workspace's new column proportions. The responsive workspace is covered
   // separately; this baseline protects the unchanged pose artwork and holes.
   await page.addStyleTag({ content: `
+    /* The fullscreen control was introduced after the reviewed artwork.
+       Keep it from moving the pose and map down in this fixed-size fixture. */
+    .scene-card .stage-fullscreen-button { display: none !important; }
     .recorder-app:not([data-classroom]) .learning-grid {
       grid-template-columns: minmax(270px, .82fr) minmax(440px, 1.58fr) minmax(315px, .92fr) !important;
       grid-template-rows: auto !important;

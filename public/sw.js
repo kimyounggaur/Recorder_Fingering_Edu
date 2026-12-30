@@ -1,30 +1,30 @@
 /* global self, caches, URL, Response, fetch */
 
 const CACHE_PREFIX = "recorder-fingering-";
-const CACHE_NAME = `${CACHE_PREFIX}be45669-1793249557175`;
+const CACHE_NAME = `${CACHE_PREFIX}cc774ec-1798617643352`;
 const PRECACHE_URLS = [
   "/",
-  "/assets/BasicsApp-DCrHt4ed.js",
-  "/assets/CompareApp-BFP6eDdI.js",
-  "/assets/LessonPageShell-CeNSME5H.js",
-  "/assets/QuizApp-D3zCBwat.js",
+  "/assets/BasicsApp-DsoaT18z.js",
+  "/assets/CompareApp-y_f642_7.js",
+  "/assets/LessonPageShell-D1fKai6X.js",
+  "/assets/QuizApp-81BW7VPf.js",
   "/assets/RecorderErrorBoundary-BU5L_ffO.js",
-  "/assets/RecorderLearningApp-Bpx5xiti.js",
-  "/assets/RecorderScene-DNzc_uyF.js",
+  "/assets/RecorderLearningApp-vRcqEjku.js",
+  "/assets/RecorderScene-NE-V1v-k.js",
   "/assets/ServiceWorkerRegistration-CWz0ZbYe.js",
-  "/assets/buildInstruction-CiGw1pJC.js",
+  "/assets/buildInstruction-DyNrcDrD.js",
   "/assets/createLucideIcon-hgQxfVm2.js",
   "/assets/framework-C-kvl5Nm.js",
-  "/assets/index-Czhpu7Gk.css",
-  "/assets/index-DE6m4jRx.js",
-  "/assets/layout-segment-context-CfWT6DP0.js",
+  "/assets/index-CZgEiWfN.css",
+  "/assets/index-vUmoMa3h.js",
+  "/assets/layout-segment-context-DSeTdh8J.js",
   "/assets/pause-9hokipVR.js",
   "/assets/rolldown-runtime-hePW80VL.js",
-  "/assets/router-4yNCD-jC.js",
+  "/assets/router-L9-oocuj.js",
   "/assets/useCompletionCue-tjAB9AU_.js",
   "/assets/useRecorderAudio-D3_LOhII.js",
-  "/assets/useReducedMotion-CtOnv807.js",
-  "/assets/useShortTone-D30yCvaJ.js",
+  "/assets/useReducedMotion-BQim93fZ.js",
+  "/assets/useShortTone-BU53GDjx.js",
   "/basics",
   "/compare",
   "/favicon.svg",
@@ -100,7 +100,7 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET" || url.origin !== self.location.origin || isDevRuntimePath(url.pathname)) return;
   if (request.mode === "navigate") {
     event.respondWith(networkFirst(request));
-  } else if (RUNTIME_DESTINATIONS.has(request.destination) || url.pathname.startsWith("/fingering/poses-focused/") || url.pathname === "/manifest.webmanifest") {
+  } else if (url.pathname.startsWith("/recorder-3d/") || RUNTIME_DESTINATIONS.has(request.destination) || url.pathname.startsWith("/fingering/poses-focused/") || url.pathname === "/manifest.webmanifest") {
     event.respondWith(cacheFirst(request));
   }
 });

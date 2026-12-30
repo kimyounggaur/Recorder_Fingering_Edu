@@ -13,6 +13,7 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     "public/sw.template.js",
+    "public/recorder-3d/hands3d/vendor/**",
     "dist/**", ".vercel/**", ".vinext/**", ".wrangler/**",
     "output/**", "tmp/**", ".playwright-cli/**", "**/*.tsbuildinfo",
     "리코더 운지 - Google Play package/**",

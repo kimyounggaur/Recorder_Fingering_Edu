@@ -14,6 +14,8 @@ for (const route of ["compare", "quiz", "basics"]) {
 async function collectAssets(directory, prefix = "") {
   for (const item of await readdir(directory, { withFileTypes: true })) {
     const relative = `${prefix}/${item.name}`;
+    // Large 3D assets are only needed after opening the optional classroom.
+    if (relative === "/recorder-3d") continue;
     if (item.isDirectory()) await collectAssets(join(directory, item.name), relative);
     // The app uses system fonts. Vinext may emit stale, unused font-cache files.
     else if (/\.(?:js|css)$/.test(item.name) && !/^\/sw(?:\.template)?\.js$/.test(relative)) urls.add(relative);
