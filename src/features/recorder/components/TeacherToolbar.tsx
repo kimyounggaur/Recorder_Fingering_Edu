@@ -115,6 +115,7 @@ export function TeacherToolbar({ onOpenPanel, onClassroom, onHelp, onOpenChange 
               <Link href="/basics" onClick={() => closeMenu()}>기초 배우기</Link>
               <Link href="/compare" onClick={() => closeMenu()}>운지 체계 비교</Link>
               <Link href="/quiz" onClick={() => closeMenu()}>퀴즈</Link>
+              <a href="/3d.html" onClick={() => closeMenu()}>3D 리코더 교실</a>
             </> : null}
             {id === "settings" ? <>
               {panelButton("화면·소리 설정", "display")}
