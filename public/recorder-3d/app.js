@@ -2,6 +2,7 @@ import {getNotes,getBanks} from './music.js';
 import {playTone,stopTone} from './audio.js';
 import {makeViewer} from './viewer.js';
 import {makeComparison} from './comparison.js';
+import {makeSongs} from './song.js';
 import {systems,labels,family,matchNote,byIndex,commonPitches,holeDots,holeLabel} from './match.js';
 
 const q = selector => document.querySelector(selector);
@@ -52,6 +53,7 @@ const banks=()=>getBanks(s.system);
 const bank=()=>banks()[s.bank];
 const isComparison=()=>s.screen===2;
 const isQuiz=()=>s.screen===3;
+const isSong=()=>s.screen===4;
 const current=()=>isQuiz()?byIndex(s.system,questions[s.problem].index):note(s.id);
 const concealed=()=>isQuiz()?s.answer!==current().id:s.teacher&&s.covered;
 const announceNote=()=>report(concealed()?'손 모양을 확인하세요.':current().name+'. '+current().tip);
@@ -129,6 +131,7 @@ function updateMap(n) {
     btn.setAttribute('aria-label',cameraLabels[+btn.dataset.map]+' 확대. '+descriptions.join(', '));
   });
 }
+const songs=makeSongs({viewer,updateStaff,updateMap});
 let soundRequest=0;
 function silence() {
   ++soundRequest;
@@ -368,7 +371,7 @@ function updateLessonLink() {
 q('#rc-open-2d').addEventListener('click', remember);
 
 function render(options={}) {
-  silence();pause();
+  silence();pause();songs.leave();
   const practice=s.screen===1;
   const cover=concealed();
   updateLessonLink();
@@ -387,8 +390,9 @@ function render(options={}) {
   all('button[data-view]').forEach(b=>b.disabled=!isComparison()&&viewer.failed);
   pressed(q('#rc-teach'),s.teacher);
   text('#rc-teach span',s.teacher?'수업 종료':'수업 모드');
-  all('#rclass nav button').forEach((b,i)=>pressed(b,i===s.screen));
-  show('.rc-study',!practice);show('.rc-motion',practice);
+  all('#rclass nav button').forEach(b=>pressed(b,Number(b.dataset.page)===s.screen));
+  show('.rc-study',!practice&&!isSong());show('.rc-motion',practice);show('.rc-song',isSong());
+  show('#rc-audio',!isSong());
   show('#rc-unknown',!practice&&cover);show('#rc-note',!practice&&!cover);
   show('#rc-map',!practice&&!cover);show('#rc-pair',practice);show('#rc-guide',practice);
   show('.rc-strip',isComparison()||(s.screen===0&&!s.teacher));
@@ -413,6 +417,7 @@ function render(options={}) {
     return;
   }
   enableViews(viewer.failed);
+  if(isSong()){songs.show(s.system,options);indicateCamera(camera);return;}
   if(practice)practicePanel();
   else {
     const n=current();
@@ -429,7 +434,8 @@ function render(options={}) {
   viewer.display({system:s.system,note:targets?.[0]??current(),hidden:cover,slow:s.slow,pair:targets,progress:s.position},options);
   indicateCamera(camera);
 }
-all('#rclass nav button').forEach((b,i)=>b.onclick=()=>{
+all('#rclass nav button').forEach(b=>b.onclick=()=>{
+  const i=Number(b.dataset.page);
   if(i===s.screen)return;
   s.screen=i;s.covered=false;s.answer=null;s.position=0;
   if(i===2) {
@@ -447,8 +453,10 @@ q('#rc-hide').onclick=()=>{s.covered=!s.covered;render();announceNote();};
 all('[data-next]').forEach(b=>b.onclick=()=>stepNote(+b.dataset.next));
 document.addEventListener('keydown',ev=>{
   if(ev.altKey||ev.ctrlKey||ev.metaKey||ev.isComposing)return;
+  if(ev.key==='Escape'&&isSong()&&songs.key(ev))return;
   if(ev.key==='Escape'&&s.teacher){q('#rc-teach').click();return;}
   if(ev.target.matches('input,select,canvas'))return;
+  if(isSong()){songs.key(ev);return;}
   if(s.screen===0||isComparison()) {
     const ids=keyIds();
     if(/^[1-8]$/.test(ev.key)&&ids[+ev.key-1])choose(ids[+ev.key-1]);
@@ -457,7 +465,7 @@ document.addEventListener('keydown',ev=>{
     }
   }
 });
-document.addEventListener('visibilitychange',()=>{if(document.hidden){silence();pause();}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){silence();pause();songs.pause();}});
 const startView=cameras.find(id=>id===params.get('view'));
 const startMode=params.get('compare');
 if (['shape','name','pitch','systems'].includes(startMode)) {

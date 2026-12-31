@@ -22,6 +22,7 @@
     <nav aria-label="배울 내용">
       <button type="button" data-page="0" aria-pressed="true">운지 배우기</button>
       <button type="button" data-page="1" aria-pressed="false">동작 연습</button>
+      <button type="button" data-page="4" aria-pressed="false">곡 연습</button>
       <button type="button" data-page="2" aria-pressed="false">악기 비교</button>
       <button type="button" data-page="3" aria-pressed="false">퀴즈</button>
     </nav>
@@ -60,6 +61,7 @@
           <canvas id="rc-canvas" tabindex="0" aria-label="리코더 3D. 드래그나 방향키로 돌리고 휠이나 더하기·빼기 키로 확대하고 축소해요."></canvas>
         </div>
         <div class="rc-loading" role="status"><span id="rc-load-text">3D 손을 준비하고 있어요</span><button id="rc-retry" type="button" hidden>다시 시도</button></div>
+        <div id="rc-count" aria-hidden="true"></div>
       </div>
       <div class="rc-info">
         <div class="rc-model"><span id="rc-instrument-name">소프라노</span>
@@ -161,6 +163,22 @@
         <button type="button" data-ex="2">미 → 높은 미</button>
         <button type="button" data-ex="3">도 → 도♯</button>
       </div>
+    </div>
+    <div class="rc-song" hidden>
+      <div class="rc-song-top">
+        <label class="rc-song-pick"><b id="rc-song-name">비행기</b><i aria-hidden="true">▾</i><select id="rc-song-pick" aria-label="곡 고르기"></select></label>
+        <label class="rc-song-pick rc-song-kit"><b id="rc-song-kit-name">소프라노</b><i aria-hidden="true">▾</i>
+          <select id="rc-song-kit" aria-label="악기 고르기"><option value="soprano">소프라노</option><option value="alto">알토</option><option value="tenor">테너</option><option value="bass">베이스</option></select>
+        </label>
+        <span id="rc-song-key"></span>
+        <div class="rc-song-lines">
+          <button type="button" id="rc-song-prev" aria-label="앞줄">‹</button><span id="rc-song-line"></span><button type="button" id="rc-song-next" aria-label="다음 줄">›</button>
+        </div>
+      </div>
+      <p id="rc-song-tip" aria-live="polite"></p>
+      <ol id="rc-strip" aria-label="지금 줄의 계이름"></ol>
+      <div id="rc-walks" role="group" aria-label="연습 걸음"></div>
+      <div id="rc-acts" role="group" aria-label="연습 단추"></div>
     </div>
   </div>
   <span class="rc-live" aria-live="polite" id="rc-status"></span>

@@ -1,8 +1,8 @@
 // Supplied toneTables.ts and recorderTimbre.ts, based on VCSL (CC0).
 // Rows every four semitones from the lowest note. The first column gives
 // fundamental gain in dB. Columns 2–12 are harmonic gains relative to it.
-const attackSeconds = { soprano: .030, alto: .036, tenor: .044, bass: .054 };
-const breathLevel = { soprano: .020, alto: .018, tenor: .015, bass: .013 };
+export const attackSeconds = { soprano: .030, alto: .036, tenor: .044, bass: .054 };
+export const breathLevel = { soprano: .020, alto: .018, tenor: .015, bass: .013 };
 const toneTables = {
   soprano: [
     [5.6, -23, -18, -38, -26, -34, -28, -38, -34, -39, -41, -46],
@@ -44,9 +44,9 @@ const toneTables = {
 
 let context, airBuffer, current;
 let requestId = 0;
-const fromDb = dB => 10 ** (dB / 20);
+export const fromDb = dB => 10 ** (dB / 20);
 
-function spectrum(instrument, semitones) {
+export function spectrum(instrument, semitones) {
   const spectra = toneTables[instrument];
   const position = Math.max(0, Math.min(spectra.length - 1, semitones / 4));
   const i = Math.min(Math.floor(position), spectra.length - 2);
@@ -142,16 +142,22 @@ export function stopTone() {
   for (const source of sources) source.stop(stop);
 }
 
-/** Called by the listen button. Resolves at the end of the sound. */
-export async function playTone(note) {
-  stopTone();
-  const request = requestId;
+/** Shared with the song player (tones.js), so the page opens only one AudioContext. */
+export function soundboard() {
   if (!context || context.state === 'closed') {
     const Audio = globalThis.AudioContext || globalThis.webkitAudioContext;
     if (!Audio) throw new Error('이 기기에서는 소리를 들을 수 없어요.');
     context = new Audio();
     airBuffer = makeAir(context);
   }
+  return { context, airBuffer };
+}
+
+/** Called by the listen button. Resolves at the end of the sound. */
+export async function playTone(note) {
+  stopTone();
+  const request = requestId;
+  soundboard();
   if (context.state !== 'running') await context.resume();
   if (request !== requestId) return;
   if (context.state !== 'running') throw new Error('소리를 다시 재생해 주세요.');
